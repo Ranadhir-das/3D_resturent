@@ -1,0 +1,535 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme {
+  --color-alabaster: #fdfbf7;
+  --color-cream: #f5efe4;
+  --color-sandstone: #eae0cf;
+  --color-claret: #8e2430;
+  --color-emerald: #1b5e4b;
+  --color-saffron: #d9821e;
+  --color-saffron-bright: #f2a93b;
+  --color-espresso: #1c1714;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-alabaster);
+    color: var(--ink-espresso);
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-alabaster);
+    color: var(--ink-espresso);
+    overflow-x: clip;
+    font-size: clamp(0.94rem, 1.02vw, 1.04rem);
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--accent-saffron) 28%, white);
+    color: var(--ink-espresso);
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2.5px solid var(--accent-saffron);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-saffron) var(--bg-cream);
+  }
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 999;
+  padding: 0.75rem 1.25rem;
+  background: var(--accent-claret);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 9999px;
+}
+
+.surface-ivory {
+  background-color: var(--bg-alabaster);
+  color: var(--ink-espresso);
+}
+
+.surface-cream {
+  background-color: var(--bg-cream);
+  color: var(--ink-espresso);
+}
+
+.surface-travertine {
+  background-color: var(--bg-cream);
+  color: var(--ink-espresso);
+}
+
+.tabular-nums-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================================
+   Native <dialog> — Bright Crisp Alabaster Surface (High-Contrast GUI)
+   ========================================================================= */
+dialog.kazan-dialog {
+  padding: 0;
+  border: 1px solid var(--border-warm);
+  background: #fdfbf7;
+  color: #1c1714;
+  max-width: min(96vw, 1180px);
+  max-height: min(92dvh, 880px);
+  margin: auto;
+  border-radius: 1.5rem;
+  box-shadow: 0 32px 96px rgba(28, 23, 20, 0.28);
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+  transition:
+    opacity 0.26s var(--ease-cinematic),
+    transform 0.26s var(--ease-cinematic),
+    display 0.26s allow-discrete,
+    overlay 0.26s allow-discrete;
+  transition-behavior: allow-discrete;
+}
+
+dialog.kazan-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  dialog.kazan-dialog[open] {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+}
+
+dialog.kazan-dialog.drawer-right {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(92vw, 440px);
+  max-width: 440px;
+  border-radius: 1.5rem 0 0 1.5rem;
+  transform: translateX(32px);
+}
+
+dialog.kazan-dialog.drawer-right[open] {
+  transform: translateX(0);
+}
+
+@starting-style {
+  dialog.kazan-dialog.drawer-right[open] {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(28, 20, 16, 0.56);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transition:
+    opacity 0.26s ease-out,
+    display 0.26s allow-discrete,
+    overlay 0.26s allow-discrete;
+  transition-behavior: allow-discrete;
+}
+
+dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* Top Scroll Progress Hairline (non-hiding, purely decorative) */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-emerald), var(--accent-saffron), var(--accent-claret));
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 80;
+  pointer-events: none;
+}
+
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes kazan-grow-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-bar {
+      animation: kazan-grow-progress auto linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0% 100%;
+    }
+  }
+}
+
+/* Guarantee 100% visibility for all sections & cards (no content-visibility hiding or opacity-0 stalls!) */
+.section-deferred,
+.sda-reveal {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Kinetic Marquee (Opt-in motion + user pause state) */
+@keyframes kazan-marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes kazan-marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: kazan-marquee-left 34s linear infinite;
+  }
+}
+
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: kazan-marquee-right 38s linear infinite;
+  }
+}
+
+.cocktail-deck-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: kazan-marquee-left 42s linear infinite;
+  }
+}
+
+.cocktail-deck-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Chef Specials Sunburst, Spinning Dish Entrance & Live Progress Bar */
+@keyframes kazan-spin-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes kazan-spin-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes kazan-special-dish-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(150px, -48px, 0) scale(0.56) rotate(120deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes kazan-special-dish-out {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-150px, 64px, 0) scale(0.54) rotate(-120deg);
+  }
+}
+
+@keyframes kazan-special-shockwave {
+  0% {
+    opacity: 0.78;
+    transform: scale(0.68);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+@keyframes kazan-special-copy-in {
+  0% {
+    opacity: 0;
+    transform: perspective(800px) translate3d(0, 26px, 0) rotateX(-24deg);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(800px) translate3d(0, 0, 0) rotateX(0deg);
+  }
+}
+
+@keyframes kazan-ember-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 36px, 0) scale(0.5);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(18px, -110px, 0) scale(1.1);
+  }
+}
+
+@keyframes kazan-progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.specials-sunburst-spin {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: kazan-spin-cw 16s linear infinite;
+  }
+}
+
+.specials-ring-ccw {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: kazan-spin-ccw 14s linear infinite;
+  }
+}
+
+.specials-plate-orbit {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: kazan-spin-cw 22s linear infinite;
+  }
+}
+
+.specials-dish-enter {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: kazan-special-dish-in 0.72s cubic-bezier(0.34, 1.32, 0.64, 1) both;
+  }
+}
+
+.specials-dish-exit {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: kazan-special-dish-out 0.62s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+}
+
+.specials-shockwave {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: kazan-special-shockwave 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
+.specials-copy-enter {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: kazan-special-copy-in 0.54s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+.specials-ember {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: kazan-ember-rise 3.2s ease-out infinite;
+  }
+}
+
+.specials-progress-bar {
+  transform-origin: left center;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: kazan-progress-fill 3.2s linear forwards;
+  }
+}
+
+/* Splash Screen Flame Ignition & Hearth Progress (Reference Video 00:00–00:02) */
+@keyframes kazan-splash-flame {
+  0%,
+  100% {
+    transform: scale(1) translateY(0);
+    filter: drop-shadow(0 0 12px rgba(245, 176, 65, 0.65));
+  }
+  50% {
+    transform: scale(1.09) translateY(-1.5px);
+    filter: drop-shadow(0 0 24px rgba(255, 198, 92, 0.95));
+  }
+}
+
+@keyframes kazan-splash-halo {
+  0%,
+  100% {
+    transform: scale(0.94);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes kazan-ignite-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.splash-flame-flicker {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: kazan-splash-flame 0.9s ease-in-out infinite;
+  }
+}
+
+.splash-hearth-halo {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: kazan-splash-halo 1.4s ease-in-out infinite;
+  }
+}
+
+.splash-ignite-bar {
+  transform-origin: left center;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: kazan-ignite-bar 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
+.moods-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: kazan-marquee-left 34s linear infinite;
+  }
+}
+
+.moods-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-paused,
+[data-motion-paused="true"] .marquee-track-left,
+[data-motion-paused="true"] .marquee-track-right,
+[data-motion-paused="true"] .cocktail-deck-marquee,
+[data-motion-paused="true"] .moods-marquee-track,
+[data-motion-paused="true"] .specials-sunburst-spin,
+[data-motion-paused="true"] .specials-ring-ccw,
+[data-motion-paused="true"] .specials-plate-orbit,
+[data-motion-paused="true"] .specials-ember,
+[data-motion-paused="true"] .specials-progress-bar {
+  animation-play-state: paused !important;
+}
+
+@media (forced-colors: active) {
+  .kazan-card,
+  dialog.kazan-dialog,
+  button,
+  .pill-badge {
+    border: 1px solid CanvasText !important;
+  }
+  :where(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid Highlight !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track-left,
+  .marquee-track-right,
+  .cocktail-deck-marquee,
+  .moods-marquee-track,
+  .specials-sunburst-spin,
+  .specials-ring-ccw,
+  .specials-plate-orbit,
+  .specials-dish-enter,
+  .specials-dish-exit,
+  .specials-shockwave,
+  .specials-copy-enter,
+  .specials-ember,
+  .specials-progress-bar,
+  .splash-flame-flicker,
+  .splash-hearth-halo,
+  .splash-ignite-bar {
+    animation: none !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}

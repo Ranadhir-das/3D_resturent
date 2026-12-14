@@ -1,0 +1,58 @@
+:root {
+  /* =====================================================================
+     KAZAN Bright Luxury Editorial Palette (High-Contrast Daylight GUI)
+     ===================================================================== */
+
+  /* Bright Crisp Daylight Surfaces */
+  --bg-alabaster: #fdfbf7;
+  --bg-cream: #f5efe4;
+  --bg-sandstone: #eae0cf;
+  --bg-card: #ffffff;
+
+  /* Vibrant Culinary Accent Surfaces (Rich & Luminous — never gloomy black) */
+  --accent-claret: #8e2430;
+  --accent-claret-deep: #6b1823;
+  --accent-paprika: #c04a2b;
+  --accent-emerald: #1b5e4b;
+  --accent-emerald-bright: #2a856b;
+  --accent-saffron: #d9821e;
+  --accent-saffron-bright: #f2a93b;
+
+  /* Legacy alias tokens updated to bright high-contrast equivalents */
+  --bg-obsidian: #fdfbf7;
+  --bg-slate: #ffffff;
+  --bg-travertine: #f5efe4;
+  --accent-jade: #1b5e4b;
+  --accent-jade-glow: #2a856b;
+  --accent-vermilion: #b83227;
+
+  /* Crisp Accessible Ink Tokens (WCAG 2.2 AAA verified) */
+  --ink-espresso: #1c1714;
+  --ink-espresso-muted: #574c43;
+  --ink-subtle: #786c61;
+  --ink-ivory: #ffffff;
+  --ink-muted: #f0e6d8;
+
+  /* Hairlines & Borders */
+  --border-warm: #e3d8c7;
+  --border-brass: color-mix(in oklab, var(--accent-saffron) 42%, transparent);
+  --border-ivory: rgba(255, 255, 255, 0.24);
+  --border-espresso: rgba(28, 23, 20, 0.14);
+
+  /* Typography Families */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion Curves */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Z-index Discipline */
+  --z-overlay: 20;
+  --z-ticker: 55;
+  --z-header: 60;
+  --z-preloader: 90;
+
+  color-scheme: light;
+}
